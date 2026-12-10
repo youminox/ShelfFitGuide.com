@@ -20,9 +20,9 @@ const errors = [];
 const txItems = items.filter((i) => i.type === "transactional");
 const infoItems = items.filter((i) => i.type === "informational");
 
-if (items.length !== 1600) errors.push(`Expected 1600 total items, got ${items.length}`);
+if (items.length !== 2500) errors.push(`Expected 2500 total items, got ${items.length}`);
 if (txItems.length !== 1500) errors.push(`Expected 1500 transactional items, got ${txItems.length}`);
-if (infoItems.length !== 100) errors.push(`Expected 100 informational items, got ${infoItems.length}`);
+if (infoItems.length !== 1000) errors.push(`Expected 1000 informational items, got ${infoItems.length}`);
 
 const slugSet = new Set();
 const kwSet = new Set();

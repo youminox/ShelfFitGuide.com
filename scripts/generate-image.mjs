@@ -190,6 +190,10 @@ export async function generateImageForItem(item) {
     }
   }
 
+  throw new Error(
+    `IMAGE GENERATION FROZEN BY USER: Refusing uncached API call for "${item.slug}"`
+  );
+
   const combo = pickUniqueCombo(item);
   const subject =
     item.uniqueVisualBrief || item.amazonProductFocus || item.title;

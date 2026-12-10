@@ -98,11 +98,18 @@ for (const item of plan) {
   }
 }
 
+const webpCount = fs
+  .readdirSync(path.join(ROOT, "public", "images", "articles"))
+  .filter((f) => f.endsWith(".webp")).length;
+if (webpCount !== 1500) {
+  errors.push(`Expected exactly 1500 .webp images on disk (0 for informational), got ${webpCount}`);
+}
+
 console.log(
-  `Audit Summary: txDone=${txDone}/1500 (${minTxWords}-${maxTxWords}w), infoDone=${infoDone}/100 (${minInfoWords}-${maxInfoWords}w), maxImageBytes=${maxImageBytes} (${(maxImageBytes / 1024).toFixed(1)} KB)`
+  `Audit Summary: txDone=${txDone}/1500 (${minTxWords}-${maxTxWords}w), infoDone=${infoDone}/1000 (${minInfoWords}-${maxInfoWords}w), webpOnDisk=${webpCount}/1500, maxImageBytes=${maxImageBytes} (${(maxImageBytes / 1024).toFixed(1)} KB)`
 );
 
-if (errors.length > 0 || txDone !== 1500 || infoDone !== 100) {
+if (errors.length > 0 || txDone !== 1500 || infoDone !== 1000) {
   console.error(`Audit FAILED with ${errors.length} errors:`);
   for (const e of errors.slice(0, 30)) console.error(" -", e);
   process.exit(1);

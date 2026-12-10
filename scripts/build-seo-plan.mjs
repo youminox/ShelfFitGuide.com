@@ -383,6 +383,235 @@ for (const [cluster, entries] of Object.entries(INFO_BY_CLUSTER)) {
 }
 
 // ============================================================================
+// 1B. EXPANSION TO 1,000 INFORMATIONAL ARTICLES (+900 ORTHOGONAL GUIDES, NO IMAGES)
+// ============================================================================
+const EXTRA_INFO_SPECS = [
+  {
+    cluster: "slim-rolling-pantry-carts",
+    extraTarget: 80,
+    dims: ["3.5-inch", "4-inch", "4.5-inch", "5-inch", "5.5-inch", "6-inch", "7-inch", "8-inch", "9-inch", "10-inch"],
+    angles: [
+      { key: "baseboard-deduction-math", phrase: "baseboard deduction math for", label: "Baseboard Deduction" },
+      { key: "caster-flare-clearance-guide", phrase: "caster flare clearance guide for", label: "Caster Flare Math" },
+      { key: "side-by-side-unit-capacity", phrase: "side by side cart capacity in", label: "Side-by-Side Math" },
+      { key: "weight-limit-glass-bottles", phrase: "glass bottle weight limit on", label: "Bottle Weight Math" },
+      { key: "counter-depth-flush-sizing", phrase: "counter depth flush sizing for", label: "Counter-Depth Fit" },
+      { key: "uneven-tile-floor-leveling", phrase: "uneven tile leveling steps for", label: "Tile Leveling" },
+      { key: "guardrail-height-oil-bottles", phrase: "guardrail height sizing for", label: "Guardrail Height" },
+      { key: "tip-prevention-loading-order", phrase: "tip prevention loading order for", label: "Anti-Tip Loading" },
+    ],
+    noun: "pantry gap rolling cart",
+  },
+  {
+    cluster: "laundry-washer-dryer-gap-organizers",
+    extraTarget: 80,
+    dims: ["4-inch", "5-inch", "5.5-inch", "6-inch", "7-inch", "8-inch", "9-inch", "10-inch", "12-inch", "14-inch"],
+    angles: [
+      { key: "washer-spin-vibration-buffer", phrase: "spin vibration clearance for", label: "Spin Buffer" },
+      { key: "rear-dryer-vent-depth-math", phrase: "rear dryer vent depth math for", label: "Dryer Vent Math" },
+      { key: "detergent-jug-load-calculation", phrase: "detergent jug load calculation for", label: "Detergent Load" },
+      { key: "humidity-rust-prevention-guide", phrase: "humidity rust prevention on", label: "Rust Prevention" },
+      { key: "utility-sink-pipe-offset", phrase: "utility sink pipe offset for", label: "Sink Pipe Offset" },
+      { key: "laundry-pan-lip-clearance", phrase: "washer drain pan lip clearance for", label: "Drain Pan Lip" },
+      { key: "pedestal-height-alignment", phrase: "washer pedestal height alignment for", label: "Pedestal Height" },
+      { key: "bifold-laundry-door-swing", phrase: "bifold laundry door clearance for", label: "Laundry Door Arc" },
+    ],
+    noun: "laundry gap organizer",
+  },
+  {
+    cluster: "narrow-closet-shelving-towers",
+    extraTarget: 80,
+    dims: ["6-inch", "7-inch", "8-inch", "9-inch", "10-inch", "11-inch", "12-inch", "13-inch", "14-inch", "16-inch"],
+    angles: [
+      { key: "reach-in-return-measuring", phrase: "how to measure reach in return for", label: "Return Measuring" },
+      { key: "door-hinge-jamb-deduction", phrase: "door hinge jamb deduction for", label: "Hinge Deduction" },
+      { key: "under-rod-garment-drop-math", phrase: "under rod garment drop math for", label: "Under-Rod Math" },
+      { key: "folded-sweater-stack-sizing", phrase: "folded sweater width sizing in", label: "Sweater Sizing" },
+      { key: "shoe-box-depth-clearance", phrase: "shoe box depth clearance for", label: "Shoe Depth Math" },
+      { key: "closet-baseboard-toe-kick", phrase: "closet baseboard toe kick fit for", label: "Toe-Kick Fit" },
+      { key: "plaster-wall-plumb-check", phrase: "uneven wall plumb check for", label: "Wall Plumb Check" },
+      { key: "anti-tip-drywall-anchoring", phrase: "anti tip drywall anchoring for", label: "Drywall Anchor" },
+    ],
+    noun: "narrow closet tower",
+  },
+  {
+    cluster: "adjustable-width-tension-shelves",
+    extraTarget: 76,
+    dims: ["11-to-17-inch", "14-to-22-inch", "15-to-26-inch", "18-to-30-inch", "20-to-34-inch", "24-to-38-inch", "12-to-20-inch", "16-to-28-inch", "22-to-36-inch", "10-to-16-inch"],
+    angles: [
+      { key: "minimum-tube-overlap-rule", phrase: "minimum tube overlap rule for", label: "Tube Overlap" },
+      { key: "drywall-pressure-load-chart", phrase: "drywall pressure load chart for", label: "Drywall Load" },
+      { key: "textured-wall-slip-fix", phrase: "textured wall slip prevention on", label: "Anti-Slip Guide" },
+      { key: "vertical-pipe-slat-bypass", phrase: "vertical pipe slat bypass on", label: "Pipe Bypass" },
+      { key: "center-span-bow-prevention", phrase: "center span sag prevention for", label: "Sag Prevention" },
+      { key: "out-of-square-wall-tolerance", phrase: "out of square wall tolerance for", label: "Wall Tolerance" },
+      { key: "rental-deposit-safe-setup", phrase: "deposit safe installation of", label: "Rental Setup" },
+      { key: "hollow-wall-pad-placement", phrase: "silicone pad placement guide for", label: "Pad Placement" },
+    ],
+    noun: "expandable tension shelf",
+  },
+  {
+    cluster: "pull-out-cabinet-under-sink-organizers",
+    extraTarget: 76,
+    dims: ["5-inch", "6-inch", "7-inch", "8-inch", "9-inch", "10-inch", "11-inch", "12-inch", "14-inch", "15-inch"],
+    angles: [
+      { key: "face-frame-stile-deduction", phrase: "face frame stile deduction for", label: "Stile Deduction" },
+      { key: "european-cup-hinge-spacer", phrase: "european cup hinge spacer math for", label: "Hinge Spacer" },
+      { key: "p-trap-l-shape-mapping", phrase: "under sink p trap mapping for", label: "P-Trap Mapping" },
+      { key: "rear-shutoff-valve-depth", phrase: "rear shutoff valve depth check for", label: "Valve Depth" },
+      { key: "raised-cabinet-lip-shimming", phrase: "raised cabinet lip shimming for", label: "Lip Shimming" },
+      { key: "ball-bearing-rail-alignment", phrase: "ball bearing rail alignment on", label: "Rail Alignment" },
+      { key: "deep-sink-basin-height-math", phrase: "deep sink basin height math for", label: "Basin Height" },
+      { key: "adhesive-vs-screw-pull-load", phrase: "adhesive vs screw mount load for", label: "Mount Load" },
+    ],
+    noun: "cabinet pull out slider",
+  },
+  {
+    cluster: "narrow-freestanding-pantry-racks",
+    extraTarget: 77,
+    dims: ["8-inch", "9-inch", "10-inch", "11-inch", "12-inch", "13-inch", "14-inch", "15-inch", "16-inch", "18-inch"],
+    angles: [
+      { key: "canned-goods-load-per-tier", phrase: "canned goods load math for", label: "Canned Load" },
+      { key: "sloped-pantry-floor-leveling", phrase: "sloped pantry floor leveling for", label: "Floor Leveling" },
+      { key: "wire-shelf-liner-sizing", phrase: "wire shelf liner sizing for", label: "Liner Sizing" },
+      { key: "cereal-box-vertical-pitch", phrase: "vertical shelf pitch planning for", label: "Tier Pitch" },
+      { key: "height-to-width-tip-ratio", phrase: "safe height to width ratio for", label: "Tip Ratio" },
+      { key: "walk-in-corner-pass-through", phrase: "walk in pantry corner clearance for", label: "Corner Fit" },
+      { key: "damp-basement-corrosion-guide", phrase: "damp pantry corrosion prevention on", label: "Corrosion Guide" },
+      { key: "split-sleeve-collar-torque", phrase: "split sleeve shelf collar setup for", label: "Collar Setup" },
+    ],
+    noun: "freestanding pantry rack",
+  },
+  {
+    cluster: "refrigerator-appliance-gap-storage",
+    extraTarget: 72,
+    dims: ["3.5-inch", "4-inch", "4.5-inch", "5-inch", "5.5-inch", "6-inch", "7-inch", "8-inch", "9-inch", "10-inch"],
+    angles: [
+      { key: "fridge-coil-airflow-minimum", phrase: "compressor coil airflow rule for", label: "Airflow Rule" },
+      { key: "fridge-door-hinge-arc", phrase: "refrigerator door swing arc over", label: "Fridge Door Arc" },
+      { key: "ice-waterline-rear-offset", phrase: "ice maker waterline offset for", label: "Waterline Offset" },
+      { key: "stove-side-heat-standoff", phrase: "range side heat clearance for", label: "Heat Clearance" },
+      { key: "hardwood-floor-wheel-safety", phrase: "hardwood floor caster safety for", label: "Hardwood Safety" },
+      { key: "upper-cabinet-overhead-cap", phrase: "upper fridge cabinet height cap for", label: "Overhead Cap" },
+      { key: "counter-depth-flush-alignment", phrase: "counter depth alignment math for", label: "Flush Alignment" },
+      { key: "beverage-can-weight-balance", phrase: "beverage can weight balance on", label: "Weight Balance" },
+    ],
+    noun: "refrigerator gap rack",
+  },
+  {
+    cluster: "shallow-depth-behind-door-shelving",
+    extraTarget: 72,
+    dims: ["3-inch-deep", "4-inch-deep", "4.5-inch-deep", "5-inch-deep", "5.5-inch-deep", "6-inch-deep", "6.5-inch-deep", "7-inch-deep", "7.5-inch-deep", "8-inch-deep"],
+    angles: [
+      { key: "doorknob-strike-clearance", phrase: "doorknob strike clearance for", label: "Doorknob Offset" },
+      { key: "hollow-core-hinge-load-cap", phrase: "hollow core door hinge load for", label: "Door Hinge Cap" },
+      { key: "top-door-frame-hook-gap", phrase: "top door frame bracket gap for", label: "Top Hook Gap" },
+      { key: "over-door-rattle-damping", phrase: "over door rack rattle damping for", label: "Rattle Control" },
+      { key: "spice-jar-diameter-fit-chart", phrase: "spice jar diameter fit chart for", label: "Jar Fit Chart" },
+      { key: "16-inch-stud-anchor-spacing", phrase: "wall stud anchor spacing for", label: "Stud Spacing" },
+      { key: "doorstop-projection-math", phrase: "floor doorstop projection math for", label: "Doorstop Math" },
+      { key: "behind-door-baseboard-notch", phrase: "behind door baseboard clearance for", label: "Trim Clearance" },
+    ],
+    noun: "behind door shelf",
+  },
+  {
+    cluster: "obstacle-ready-baseboard-hinge-shelves",
+    extraTarget: 72,
+    dims: ["5-inch", "6-inch", "7-inch", "8-inch", "9-inch", "10-inch", "12-inch", "14-inch", "15-inch", "16-inch"],
+    angles: [
+      { key: "colonial-baseboard-height-math", phrase: "colonial baseboard clearance math for", label: "Baseboard Math" },
+      { key: "quarter-round-shoe-deduction", phrase: "quarter round molding deduction for", label: "Shoe Molding" },
+      { key: "floor-hvac-vent-airflow-clearance", phrase: "hvac floor vent airflow clearance for", label: "HVAC Vent Fit" },
+      { key: "wall-outlet-plug-bend-radius", phrase: "wall outlet cord bend clearance for", label: "Outlet Clearance" },
+      { key: "radiator-pipe-heat-standoff", phrase: "radiator pipe heat standoff for", label: "Pipe Standoff" },
+      { key: "door-casing-trim-offset-math", phrase: "door casing trim offset math for", label: "Casing Offset" },
+      { key: "chair-rail-wall-gap-fix", phrase: "chair rail standoff spacing for", label: "Chair Rail Fit" },
+      { key: "bifold-pivot-floor-clearance", phrase: "bifold floor pivot clearance for", label: "Pivot Clearance" },
+    ],
+    noun: "obstacle clearing shelf",
+  },
+  {
+    cluster: "modular-side-by-side-narrow-systems",
+    extraTarget: 73,
+    dims: ["11-inch-gap", "12-inch-gap", "13-inch-gap", "14-inch-gap", "15-inch-gap", "16-inch-gap", "17-inch-gap", "18-inch-gap", "19-inch-gap", "20-inch-gap"],
+    angles: [
+      { key: "two-unit-center-glide-math", phrase: "two unit center glide spacing in", label: "Center Glide" },
+      { key: "three-unit-narrow-layout-math", phrase: "three unit narrow layout math for", label: "3-Unit Layout" },
+      { key: "single-rack-vs-paired-carts", phrase: "single rack vs paired carts in", label: "Single vs Pair" },
+      { key: "vertical-stack-compression-cap", phrase: "vertical stack compression cap for", label: "Stack Load Cap" },
+      { key: "stepped-alcove-mixed-depths", phrase: "mixed depth alcove planning for", label: "Mixed Depth" },
+      { key: "wire-shelf-bin-alignment-math", phrase: "wire shelf modular bin alignment in", label: "Bin Alignment" },
+      { key: "twin-tower-anchoring-brackets", phrase: "twin narrow tower joining guide for", label: "Tower Joining" },
+      { key: "handle-clash-prevention-spacing", phrase: "pull handle clash spacing in", label: "Handle Spacing" },
+    ],
+    noun: "side by side shelf setup",
+  },
+  {
+    cluster: "shelf-brand-head-to-head-comparisons",
+    extraTarget: 69,
+    dims: ["16-gauge-steel", "18-gauge-steel", "20-gauge-wire", "solid-maple", "lacquered-bamboo", "bpa-free-pp", "anodized-aluminum", "chrome-plated-wire", "epoxy-powder-coat", "stainless-304"],
+    angles: [
+      { key: "deflection-under-40-lb-load", phrase: "shelf deflection under load for", label: "Deflection Math" },
+      { key: "spec-sheet-outer-vs-inner-width", phrase: "outer vs inner width specs on", label: "Spec Decoding" },
+      { key: "humidity-corrosion-rate-guide", phrase: "humidity corrosion resistance of", label: "Corrosion Test" },
+      { key: "ball-bearing-vs-nylon-glide", phrase: "slide rail friction math for", label: "Rail Friction" },
+      { key: "caster-stem-shear-strength", phrase: "caster stem shear strength on", label: "Caster Strength" },
+      { key: "assembly-rigidity-joint-types", phrase: "frame joint rigidity comparison for", label: "Joint Rigidity" },
+      { key: "warranty-fine-print-checklist", phrase: "shelving warranty fine print for", label: "Warranty Guide" },
+    ],
+    noun: "narrow shelving hardware",
+  },
+  {
+    cluster: "budget-price-tier-narrow-organizers",
+    extraTarget: 73,
+    dims: ["under-20-tier", "under-25-tier", "under-30-tier", "under-35-tier", "under-40-tier", "under-50-tier", "under-60-tier", "under-75-tier", "under-100-tier", "pro-150-tier"],
+    angles: [
+      { key: "cost-per-cubic-foot-analysis", phrase: "cost per cubic foot math for", label: "Cubic-Foot Value" },
+      { key: "expected-lifespan-load-chart", phrase: "expected lifespan and load cap for", label: "Lifespan Math" },
+      { key: "hidden-hardware-upgrade-costs", phrase: "hidden mounting hardware costs in", label: "Hidden Costs" },
+      { key: "caster-replacement-sizing-guide", phrase: "caster upgrade sizing guide for", label: "Caster Upgrade" },
+      { key: "renter-reusability-value-math", phrase: "renter move reusability math for", label: "Renter Value" },
+      { key: "plastic-vs-steel-break-even", phrase: "plastic vs steel break even in", label: "Break-Even Math" },
+      { key: "reinforcing-budget-frames-safely", phrase: "safe bracing methods for", label: "Frame Bracing" },
+      { key: "avoiding-return-shipping-mistakes", phrase: "measurement return prevention for", label: "Return Prevention" },
+    ],
+    noun: "narrow shelving budget",
+  },
+];
+
+for (const spec of EXTRA_INFO_SPECS) {
+  let added = 0;
+  outerInfo: for (const a of spec.angles) {
+    for (const d of spec.dims) {
+      if (added >= spec.extraTarget) break outerInfo;
+      const dimReadable = d.replace(/-/g, " ");
+      const kw = `${a.phrase} ${dimReadable} ${spec.noun}`;
+      const ok = addItem({
+        type: "informational",
+        cluster: spec.cluster,
+        slugBase: `${d}-${spec.noun}-${a.key}`,
+        primaryKeyword: kw,
+        secondaryKeywords: [
+          `${dimReadable} ${spec.noun} clearance`,
+          a.label.toLowerCase(),
+          "baseboard and hinge deduction",
+          "narrow space measurement math",
+        ],
+        searchIntentSummary: `Informational engineering guide covering ${kw}`,
+        titleRaw: `${a.label}: ${dimReadable} ${spec.noun}`,
+        metaRaw: `Calculate ${kw} with step-by-step obstacle deductions, inch and centimeter clearance tables, and side-by-side capacity math.`,
+        amazonProductFocus: `${dimReadable} ${spec.noun}`,
+        uniqueVisualBrief: null,
+      });
+      if (ok) added++;
+    }
+  }
+  if (added !== spec.extraTarget) {
+    throw new Error(`Cluster ${spec.cluster} added ${added} extra informational items, expected ${spec.extraTarget}`);
+  }
+}
+
+// ============================================================================
 // 2. 1,500 TRANSACTIONAL ARTICLES (ORTHOGONAL MODIFIERS, ZERO CANNIBALIZATION)
 // ============================================================================
 const TX_SPECS = [

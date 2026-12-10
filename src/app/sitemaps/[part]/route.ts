@@ -6,7 +6,8 @@ export const dynamic = "force-static";
 
 export function generateStaticParams() {
   return [
-    { part: "core-and-informational.xml" },
+    { part: "core-and-informational-1.xml" },
+    { part: "informational-2.xml" },
     { part: "transactional-1.xml" },
     { part: "transactional-2.xml" },
     { part: "transactional-3.xml" },
@@ -41,7 +42,7 @@ export async function GET(
 
   let entries: Array<{ loc: string; lastmod: string; priority: string }> = [];
 
-  if (part === "core-and-informational.xml") {
+  if (part === "core-and-informational-1.xml") {
     const staticPaths = [
       "/",
       "/about/",
@@ -62,12 +63,18 @@ export async function GET(
         lastmod: LAST_DATA_VERIFIED,
         priority: "0.85",
       })),
-      ...info.map((a) => ({
+      ...info.slice(0, 500).map((a) => ({
         loc: `${SITE_URL}/${a.cluster}/${a.slug}/`,
         lastmod: a.updatedAt || LAST_DATA_VERIFIED,
         priority: "0.75",
       })),
     ];
+  } else if (part === "informational-2.xml") {
+    entries = info.slice(500).map((a) => ({
+      loc: `${SITE_URL}/${a.cluster}/${a.slug}/`,
+      lastmod: a.updatedAt || LAST_DATA_VERIFIED,
+      priority: "0.75",
+    }));
   } else if (part === "transactional-1.xml") {
     entries = tx.slice(0, 500).map((a) => ({
       loc: `${SITE_URL}/${a.cluster}/${a.slug}/`,

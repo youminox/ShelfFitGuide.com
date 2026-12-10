@@ -5,7 +5,8 @@ export const dynamic = "force-static";
 
 export function GET() {
   const parts = [
-    "core-and-informational.xml",
+    "core-and-informational-1.xml",
+    "informational-2.xml",
     "transactional-1.xml",
     "transactional-2.xml",
     "transactional-3.xml",
