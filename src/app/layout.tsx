@@ -67,6 +67,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
       <head>
+        <meta name="google-adsense-account" content={ADSENSE_CLIENT} />
         <Script
           id="adsense-script"
           async
